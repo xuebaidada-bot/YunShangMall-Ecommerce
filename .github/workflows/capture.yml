@@ -1,0 +1,45 @@
+name: Capture storefront preview
+on:
+  push:
+    branches: [docs/capture-mall]
+    paths: [capture.cjs]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg
+          npm install --no-save playwright
+          npm ci --prefix admin
+          npm run build --prefix admin
+          npm ci --prefix mobile
+          npm run build:h5 --prefix mobile
+          node capture.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: preview/
+  publish:
+    needs: capture
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview
+          path: docs/preview
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add docs/preview
+          git commit -m "Capture storefront and merchant views"
+          git push origin HEAD:docs/capture-mall
