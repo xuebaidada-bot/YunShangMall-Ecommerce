@@ -1,0 +1,179 @@
+:root {
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --el-color-primary: #10825e;
+  --el-color-primary-light-3: #35a27c;
+  --el-color-primary-light-9: #effaf4;
+  --el-color-primary-dark-2: #106c4e;
+  --el-border-radius-base: 8px;
+  color: #20382f;
+  background: #f4f7f6;
+}
+body,
+h2 {
+  margin: 0;
+}
+.gate {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background:
+    radial-gradient(circle at 25% 12%, #d7f7e4, transparent 55%), linear-gradient(125deg, #edf6f2, #e1ebe5);
+}
+.login {
+  padding: 42px;
+  background: white;
+  border-radius: 22px;
+  width: 318px;
+  box-shadow: 0 16px 75px #154c3620;
+}
+.login .el-button {
+  width: 100%;
+}
+.login p,
+small {
+  font-size: 13px;
+  color: #88978e;
+  display: block;
+}
+.login p {
+  text-align: center;
+  margin: 24px 0 0;
+}
+.login h2 {
+  margin: 28px 0 20px;
+}
+.brand,
+.row,
+header,
+aside button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  color: #116546;
+}
+.brand img {
+  width: 38px;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 216px minmax(800px, 1fr);
+  min-height: 100vh;
+}
+aside {
+  background: #113d33;
+  padding: 23px 16px;
+}
+aside .brand {
+  color: white;
+  margin-left: 13px;
+}
+aside small {
+  margin: 40px 20px 15px;
+  color: #96b2a9;
+}
+aside button {
+  background: transparent;
+  color: #d4e7df;
+  padding: 15px 20px;
+  font-size: 15px;
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 7px;
+}
+aside button:hover,
+aside button.active {
+  background: #1d765b;
+  color: white;
+}
+aside .el-icon {
+  font-size: 20px;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #edf0ef;
+  padding: 18px 30px;
+  font-size: 14px;
+  color: #75837d;
+}
+.space {
+  flex: 1;
+}
+article {
+  padding: 28px 32px;
+  max-width: 1550px;
+  margin: auto;
+}
+.panel {
+  margin-top: 24px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #143a2206;
+  padding: 24px;
+}
+.toolbar {
+  margin-bottom: 21px;
+}
+.toolbar .el-input {
+  width: 285px;
+}
+.toolbar .el-select {
+  width: 166px;
+}
+.row img {
+  width: 55px;
+  height: 55px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.el-pagination {
+  justify-content: flex-end;
+  margin-top: 23px;
+}
+.el-table {
+  --el-table-header-bg-color: #f3f7f5;
+  --el-table-header-text-color: #51685f;
+  --el-table-border-color: #eaf0ed;
+}
+.el-table .el-table__cell {
+  padding: 12px 0;
+}
+.el-table b {
+  color: #293c34;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.metrics button {
+  text-align: left;
+  background: #eef7f2;
+  color: #236749;
+  padding: 21px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.metrics button:hover {
+  background: #dff1e7;
+}
+.metrics button:first-child {
+  background: #135c47;
+  color: white;
+}
+.metrics strong {
+  display: block;
+  font-size: 32px;
+  margin: 10px 0;
+}
+.toolbar .el-input-number .el-input {
+  width: 100%;
+}
