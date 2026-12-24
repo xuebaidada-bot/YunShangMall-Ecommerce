@@ -1,0 +1,41 @@
+const fs=require('fs'),{chromium}=require('playwright'),{execSync}=require('child_process')
+const items=Array.from(fs.readFileSync('server/src/main/resources/schema.sql','utf8').matchAll(/ROW\((\d+),(\d+),'([^']+)','([^']+)','([^']+)',(\d+),'([^']+)','([^']*)',(\d+),1\)/g),([_,id,c,name,spec,description,p,image,tag,s])=>({id:+id,categoryId:+c,name,spec,description,price:+p,image,tag,stock:+s,active:true,version:1}))
+const categories='时令鲜果 面包烘焙 乳品冲饮 休闲零食 方便速食 新鲜蔬菜 肉禽蛋品 海鲜水产 米面粮油 果汁茶饮 冰品甜点'.split(' ').map((name,i)=>({id:i+1,name}))
+const top=items.slice(0,6).map(({id,name,price},i)=>({id,name,units:81-i*11,amount:price*(81-i*11)}))
+const data={categories,products:{items,total:items.length},'admin/summary':{orderCount:186,waiting:12,reviewing:2,sales:top.reduce((s,x)=>s+x.amount,0),low:0,top}}
+for(const p of items)data['products/'+p.id]=p
+;(async()=>{
+fs.mkdirSync('preview')
+const browser=await chromium.launch({channel:'chrome'})
+const page=await browser.newPage({viewport:{width:1440,height:900}})
+page.on('pageerror',e=>console.log(e.message))
+await page.addInitScript(()=>localStorage.setItem('merchant','demo'))
+await page.route('**/*',route=>{
+ let path=new URL(route.request().url()).pathname
+ if(path.startsWith('/api/'))return route.fulfill({json:data[path.slice(5)]||[]})
+ let file=(path.startsWith('/admin/')?'admin/dist'+path.slice(6):path.startsWith('/images/')?'server/src/main/resources/static'+path:'mobile/dist/build/h5'+path)+(path.endsWith('/')?'index.html':'')
+ return fs.existsSync(file)?route.fulfill({path:file}):route.abort()
+})
+const wait=ms=>page.waitForTimeout(ms)
+let shots=[]
+async function shot(name){await wait(1400);console.log(name,(await page.locator('body').innerText()).slice(0,120));await page.screenshot({path:'preview/'+name+'.png'});shots.push(name)}
+await page.goto('http://localhost/')
+await page.locator('.item').first().waitFor()
+await shot('home')
+await page.mouse.wheel(0,545)
+await shot('catalog')
+await page.locator('.item').first().click()
+await shot('detail')
+await page.goto('http://localhost/admin/')
+await page.getByText('累计订单',{exact:false}).first().waitFor()
+await shot('dashboard')
+await page.getByText('商品管理',{exact:true}).first().click()
+await shot('products')
+await page.setViewportSize({width:390,height:844})
+await page.goto('http://localhost/')
+await shot('mobile')
+shots.pop()
+await browser.close()
+fs.writeFileSync('frames.txt',shots.map(x=>'file preview/'+x+'.png\nduration 3.5\n').join('')+'file preview/products.png\n')
+execSync('ffmpeg -loglevel error -f concat -safe 0 -i frames.txt -vf "fps=24,fade=t=in:d=0.25,fade=t=out:st=17:d=0.5" -pix_fmt yuv420p -c:v libx264 -crf 17 -movflags +faststart preview/mall.mp4')
+})().catch(e=>{console.error(e);process.exit(1)})
