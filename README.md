@@ -2,6 +2,20 @@
 
 用同一个 Spring Boot 服务提供 H5、商家后台、商品图片和交易接口。微信小程序共用 H5 的 UniApp 源码和后端。首次启动会建立 11 个分类、60 款示例商品和两个演示账号。
 
+## 项目预览
+
+[▶ 查看演示视频（MP4，约 18 秒）](docs/preview/mall.mp4) · [下载视频](https://raw.githubusercontent.com/xuebaidada-bot/YunShangMall-Ecommerce/main/docs/preview/mall.mp4) · [手机端首页](docs/preview/mobile.png)
+
+演示使用项目内的商品图片和模拟接口数据，按页面顺序展示买家选购和商家管理。点击下方图片可查看原图。
+
+[![云商优选商城首页，含活动轮播、分类与今日精选](docs/preview/home.png)](docs/preview/home.png)
+
+| 商品列表 | 商品详情 |
+| --- | --- |
+| [![商品列表](docs/preview/catalog.png)](docs/preview/catalog.png) | [![商品详情与购买选项](docs/preview/detail.png)](docs/preview/detail.png) |
+| **商家经营概览** | **商品管理** |
+| [![经营指标和热销排行](docs/preview/dashboard.png)](docs/preview/dashboard.png) | [![商家商品管理](docs/preview/products.png)](docs/preview/products.png) |
+
 旧版商城运行 ` .\start.ps1 -Offline -Rebuild ` 后会自动补充新鲜蔬菜、肉禽蛋品、海鲜水产、米面粮油、果汁茶饮和冰品甜点，并扩充原有分类。升级只执行一次，复用同名分类，跳过已有的同名商品，保留原商品的价格、库存与上下架状态。
 
 ## 本机使用
